@@ -15,12 +15,14 @@ export function gstinCheckChar(first14: string): string {
   return CHARS[(36 - (sum % 36)) % 36];
 }
 
-export type GstinResult = { valid: true; stateCode: string } | { valid: false; reason: string };
+export type GstinResult =
+  { valid: true; stateCode: string } | { valid: false; reason: string };
 
 export function validateGstin(input: string): GstinResult {
   const g = input.trim().toUpperCase();
   const m = FORMAT.exec(g);
-  if (!m) return { valid: false, reason: "Format must be 15 characters like 27AAPFU0939F1ZV" };
+  if (!m)
+    return { valid: false, reason: "Format must be 15 characters like 27AAPFU0939F1ZV" };
   if (!GST_STATES[m[1]]) return { valid: false, reason: "Unknown state code" };
   if (gstinCheckChar(g.slice(0, 14)) !== g[14])
     return { valid: false, reason: "Check character does not match" };

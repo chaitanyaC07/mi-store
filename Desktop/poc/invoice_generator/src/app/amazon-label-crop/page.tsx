@@ -1,12 +1,15 @@
-import type { Metadata } from "next";
-import { PlaceholderPage } from "@/components/PlaceholderPage";
-import { t } from "@/lib/i18n";
+import { LabelTool } from "@/components/LabelTool";
+import { ToolPage } from "@/components/ToolPage";
+import { TOOLS } from "@/content/tools";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: t.pages["amazon-label-crop"].title,
-  description: t.pages["amazon-label-crop"].blurb,
-};
+const c = TOOLS["amazon-label-crop"];
+export const metadata = pageMetadata("/amazon-label-crop/", c.metaTitle, c.description);
 
 export default function Page() {
-  return <PlaceholderPage slug="amazon-label-crop" />;
+  return (
+    <ToolPage slug="amazon-label-crop">
+      <LabelTool marketplace="amazon" />
+    </ToolPage>
+  );
 }

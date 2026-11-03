@@ -1,40 +1,34 @@
 # Vyvastha Seller Toolkit
 
-Free, browser-only tools for Meesho / Flipkart / Amazon sellers: label crop, GST invoices, barcodes.
-Static Next.js export. No backend, no accounts, no file uploads. See `CLAUDE.md` for the full brief.
-
-Status: Phase 0 (foundation). Tool pages are placeholders.
+Free, browser-only tools for Meesho / Flipkart / Amazon sellers: label crop (4x6), GST invoices, barcodes.
+Static Next.js export. No backend, no accounts, no uploads. See `CLAUDE.md` for the brief.
 
 ## Run
 
-```
-npm install --maxsockets=3   # lower concurrency avoids flaky TLS errors on some networks
-npm run dev                  # http://localhost:3000
-```
+    npm install --maxsockets=3   # lower concurrency avoids flaky TLS errors on some networks
+    npm run dev -- -p 5001       # http://localhost:5001
 
-## Build
+## Build, test
 
-```
-npm run build                # static site in ./out
-```
+    npm run build                # static site in ./out
+    npm run lint && npm run typecheck
+    npm test                     # Vitest: tax, GSTIN, EAN-13, CSV, layouts, analytics allow-list
+    npm run e2e                  # Playwright against ./out (run build first; npx playwright install chromium once)
 
-## Test
+## Optional environment variables (build time)
 
-```
-npm run lint
-npm run typecheck
-npm test                     # Vitest unit tests (tests/unit)
-npm run build && npm run e2e # Playwright against ./out (tests/e2e, first run: npx playwright install chromium)
-npm run format               # Prettier
-```
+| Variable                                                 | Effect                                                        |
+| -------------------------------------------------------- | ------------------------------------------------------------- |
+| `NEXT_PUBLIC_SITE_URL`                                   | Canonical URLs, sitemap, structured data                      |
+| `NEXT_PUBLIC_ADSENSE_CLIENT`, `NEXT_PUBLIC_ADSENSE_SLOT` | Enables one AdSense slot per content page, only after consent |
+| `NEXT_PUBLIC_PLAUSIBLE_DOMAIN`                           | Enables Plausible analytics, only after consent               |
+
+When set, mirror the extra origins into `public/_headers` (the CSP in `src/app/layout.tsx` already adds them).
+Put your AdSense publisher line in `public/ads.txt`.
 
 ## Layout
 
-- `src/app` pages, `src/components` UI, `src/lib` pure logic (pdf, tax, barcode, storage, i18n)
-- `src/config/marketplaces` one config per marketplace, `src/content` guides (later)
-- All UI strings live in `src/lib/i18n/en.ts`; brand details in `src/config/site.ts`
-- CSP: meta tag in `src/app/layout.tsx` (production only) and headers in `public/_headers`
-
-## Note
-
-`~/.npmrc` may set `legacy-peer-deps=true`, so peers like `vite` (needed by Vitest) are listed explicitly in devDependencies.
+- `src/lib/tax` all GST rules (isolated for CA review), `src/lib/pdf` PDF read/crop/invoice/barcodes
+- `src/lib/storage` device-local settings only, `src/lib/analytics` allow-listed events
+- `src/config/marketplaces` per-marketplace config stubs (need real sample labels)
+- `src/content` tool copy, guides, legal drafts; UI strings in `src/lib/i18n/en.ts`

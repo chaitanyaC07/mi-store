@@ -1,12 +1,15 @@
-import type { Metadata } from "next";
-import { PlaceholderPage } from "@/components/PlaceholderPage";
-import { t } from "@/lib/i18n";
+import { BarcodeTool } from "@/components/BarcodeTool";
+import { ToolPage } from "@/components/ToolPage";
+import { TOOLS } from "@/content/tools";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: t.pages["barcode-generator"].title,
-  description: t.pages["barcode-generator"].blurb,
-};
+const c = TOOLS["barcode-generator"];
+export const metadata = pageMetadata("/barcode-generator/", c.metaTitle, c.description);
 
 export default function Page() {
-  return <PlaceholderPage slug="barcode-generator" />;
+  return (
+    <ToolPage slug="barcode-generator">
+      <BarcodeTool />
+    </ToolPage>
+  );
 }

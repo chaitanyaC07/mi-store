@@ -1,12 +1,15 @@
-import type { Metadata } from "next";
-import { PlaceholderPage } from "@/components/PlaceholderPage";
-import { t } from "@/lib/i18n";
+import { LabelTool } from "@/components/LabelTool";
+import { ToolPage } from "@/components/ToolPage";
+import { TOOLS } from "@/content/tools";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: t.pages["meesho-label-crop"].title,
-  description: t.pages["meesho-label-crop"].blurb,
-};
+const c = TOOLS["meesho-label-crop"];
+export const metadata = pageMetadata("/meesho-label-crop/", c.metaTitle, c.description);
 
 export default function Page() {
-  return <PlaceholderPage slug="meesho-label-crop" />;
+  return (
+    <ToolPage slug="meesho-label-crop">
+      <LabelTool marketplace="meesho" />
+    </ToolPage>
+  );
 }

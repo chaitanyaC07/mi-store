@@ -1,12 +1,15 @@
-import type { Metadata } from "next";
-import { PlaceholderPage } from "@/components/PlaceholderPage";
-import { t } from "@/lib/i18n";
+import { LabelTool } from "@/components/LabelTool";
+import { ToolPage } from "@/components/ToolPage";
+import { TOOLS } from "@/content/tools";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: t.pages["flipkart-label-crop"].title,
-  description: t.pages["flipkart-label-crop"].blurb,
-};
+const c = TOOLS["flipkart-label-crop"];
+export const metadata = pageMetadata("/flipkart-label-crop/", c.metaTitle, c.description);
 
 export default function Page() {
-  return <PlaceholderPage slug="flipkart-label-crop" />;
+  return (
+    <ToolPage slug="flipkart-label-crop">
+      <LabelTool marketplace="flipkart" />
+    </ToolPage>
+  );
 }

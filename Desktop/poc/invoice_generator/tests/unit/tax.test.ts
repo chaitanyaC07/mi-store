@@ -104,11 +104,15 @@ describe("formatting", () => {
 
 describe("numbering", () => {
   it("formats and offsets", () => {
-    expect(formatInvoiceNumber({ prefix: "INV/", next: 7, padding: 4 }, 2)).toBe("INV/0009");
+    expect(formatInvoiceNumber({ prefix: "INV/", next: 7, padding: 4 }, 2)).toBe(
+      "INV/0009",
+    );
   });
   it("validates series", () => {
     expect(validateSeries({ prefix: "INV-", next: 1, padding: 4 })).toBeNull();
-    expect(validateSeries({ prefix: "INVOICE-2026-", next: 1, padding: 6 })).toMatch(/16/);
+    expect(validateSeries({ prefix: "INVOICE-2026-", next: 1, padding: 6 })).toMatch(
+      /16/,
+    );
     expect(validateSeries({ prefix: "A B", next: 1, padding: 3 })).toMatch(/letters/);
   });
 });

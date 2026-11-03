@@ -1,12 +1,10 @@
-import type { Metadata } from "next";
-import { PlaceholderPage } from "@/components/PlaceholderPage";
-import { t } from "@/lib/i18n";
+import { InfoPageView } from "@/components/InfoPageView";
+import { getInfo } from "@/content/legal";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: t.pages["terms"].title,
-  description: t.pages["terms"].blurb,
-};
+const p = getInfo("terms");
+export const metadata = pageMetadata("/terms/", p.title, p.description);
 
 export default function Page() {
-  return <PlaceholderPage slug="terms" />;
+  return <InfoPageView slug="terms" />;
 }

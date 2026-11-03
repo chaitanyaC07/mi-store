@@ -20,7 +20,10 @@ export interface LineTax {
   totalPaise: number;
 }
 
-export function isIntraState(sellerStateCode: string, placeOfSupplyCode: string): boolean {
+export function isIntraState(
+  sellerStateCode: string,
+  placeOfSupplyCode: string,
+): boolean {
   return sellerStateCode === placeOfSupplyCode;
 }
 
@@ -125,7 +128,18 @@ const ONES = [
   "Eighteen",
   "Nineteen",
 ];
-const TENS = ["", "", "Twenty", "Thirty", "Forty", "Fifty", "Sixty", "Seventy", "Eighty", "Ninety"];
+const TENS = [
+  "",
+  "",
+  "Twenty",
+  "Thirty",
+  "Forty",
+  "Fifty",
+  "Sixty",
+  "Seventy",
+  "Eighty",
+  "Ninety",
+];
 
 function below1000(n: number): string {
   const parts: string[] = [];
